@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 21 54 35">
+<!-- Benchtop, by Boyo Labs. Benchtop License: see LICENSE.md. -->
+<!-- The bench without the tile, for use beside or above the word Benchtop. -->
+<path d="M14 22h36l8 14H6z" fill="#dba36a"/>
+<path d="M18 25.5h24M12 31h38" stroke="#c48d55" stroke-width="1.2" stroke-linecap="round"/>
+<g fill="#5a3a1c"><rect x="15" y="31.5" width="3" height="2.5" rx=".5"/><rect x="25" y="31.5" width="3" height="2.5" rx=".5"/><rect x="35" y="31.5" width="3" height="2.5" rx=".5"/><rect x="45" y="31.5" width="3" height="2.5" rx=".5"/></g>
+<rect x="6" y="36" width="52" height="7" rx="1" fill="#b77a3f"/>
+<path d="M11 39.5h18M35 39.5h18" stroke="#8f5a2b" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="10" y="43" width="5" height="12" rx="1" fill="#8f5a2b"/><rect x="39" y="43" width="5" height="12" rx="1" fill="#8f5a2b"/>
+<rect x="47" y="43" width="11" height="6" rx="1" fill="#dba36a"/>
+<circle cx="52.5" cy="46" r="1.8" fill="#9aa6b1"/>
+</svg>

@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- Benchtop default wallpaper, by Boyo Labs. Benchtop License: see LICENSE.md.
+
+     A workshop at night: a dark pegboard wall, a lamp over a stained wooden bench, and
+     the Benchtop logo on the wall. The front edge of the bench is blank, for the user's
+     own name. Add it to the address: wallpaper.html?name=Miller's Workshop
+
+     To make the picture: serve the art folder, open this page at exactly 3840 x 2160 with
+     a device scale of 1, wait for the fonts, and take a screenshot. Then add a little noise
+     (2 levels either way) and save as WebP at quality 90. Without the noise, the soft
+     shading shows bands.
+
+     Keep everything that matters in the middle 900 pixels. A phone held upright shows only
+     about that much. The lock screen's clock covers the top third, and the taskbar the
+     bottom 5 percent. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../fonts/barlow.css">
+<style>
+  html, body { margin: 0; width: 3840px; height: 2160px; overflow: hidden; background: #0e1012; }
+  .wall { position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 1700px 1100px at 50% 34%, rgba(208,128,79,.13), rgba(208,128,79,0) 70%),
+      radial-gradient(ellipse 2800px 1700px at 50% 45%, #1b1d1e 0%, #131517 55%, #0b0c0e 100%); }
+  .peg { position: absolute; left: 0; right: 0; top: 0; height: 1560px;
+    background-image:
+      radial-gradient(circle at 48px 50px, rgba(255,214,170,.05) 0 7px, transparent 8px),
+      radial-gradient(circle at 48px 48px, rgba(0,0,0,.55) 0 7px, transparent 8px);
+    background-size: 96px 96px; background-position: 1920px 0;
+    -webkit-mask-image: radial-gradient(ellipse 1900px 1150px at 50% 48%, rgba(0,0,0,.9) 0%, rgba(0,0,0,.45) 50%, transparent 88%);
+            mask-image: radial-gradient(ellipse 1900px 1150px at 50% 48%, rgba(0,0,0,.9) 0%, rgba(0,0,0,.45) 50%, transparent 88%); }
+  .top { position: absolute; left: 0; right: 0; top: 1560px; height: 100px;
+    background: linear-gradient(#4a2f1b, #6b4428 85%, #7a4e2e); }
+  .front { position: absolute; left: 0; right: 0; top: 1660px; bottom: 0;
+    background: linear-gradient(#3a2415, #2a1a10 45%, #1d120b); }
+  .grain { position: absolute; left: 0; top: 1560px; width: 3840px; height: 600px; mix-blend-mode: multiply; opacity: .85; }
+  .lamp { position: absolute; left: 0; right: 0; top: 1560px; bottom: 0;
+    background: radial-gradient(ellipse 1500px 520px at 50% 0%, rgba(255,190,130,.22), rgba(255,190,130,0) 70%); mix-blend-mode: screen; }
+  .lip { position: absolute; left: 0; right: 0; top: 1657px; height: 5px;
+    background: linear-gradient(90deg, rgba(232,160,104,0) 4%, rgba(232,160,104,.35) 28%, rgba(240,176,120,.8) 50%, rgba(232,160,104,.35) 72%, rgba(232,160,104,0) 96%); }
+  .edge-shadow { position: absolute; left: 0; right: 0; top: 1662px; height: 60px; background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,0)); }
+  .wall-shadow { position: absolute; left: 0; right: 0; top: 1440px; height: 120px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.4)); }
+  .dogs { position: absolute; left: 50%; top: 1606px; transform: translateX(-50%); display: flex; gap: 300px; }
+  .dogs i { width: 46px; height: 22px; border-radius: 4px; background: #1a0f08; box-shadow: inset 0 4px 6px rgba(0,0,0,.6), 0 2px 0 rgba(255,200,150,.12); }
+  .lockup { position: absolute; left: 0; right: 0; top: 1060px; transform: translateY(-50%);
+    display: flex; flex-direction: column; align-items: center; }
+  .lockup img { height: 230px; width: auto; filter: drop-shadow(0 20px 40px rgba(0,0,0,.6)); }
+  .lockup h1 { margin: 54px 0 0; font: 600 168px/1 "Barlow", sans-serif; letter-spacing: .01em; color: #f1f4f6;
+    text-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .mark { position: absolute; left: 0; right: 0; top: 1790px; text-align: center;
+    font: 600 46px/1 "Barlow", sans-serif; letter-spacing: .5em; padding-left: .5em;
+    color: rgba(12,6,2,.78); text-shadow: 0 2px 0 rgba(255,190,140,.10), 0 0 10px rgba(30,12,2,.6); }
+</style></head>
+<body>
+  <div class="wall"></div>
+  <div class="peg"></div>
+  <div class="wall-shadow"></div>
+  <div class="top"></div>
+  <div class="front"></div>
+  
+  <svg class="grain" viewBox="0 0 3840 600" preserveAspectRatio="none">
+    <filter id="g" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0009 0.045" numOctaves="4" seed="7"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.20  0 0 0 0 0.12  0 0 0 0 0.07  0 0 0 -2.2 1.55"/>
+    </filter>
+    <rect width="3840" height="600" filter="url(#g)"/>
+    
+    <filter id="f" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0016 0.32" numOctaves="2" seed="3"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.09  0 0 0 0 0.05  0 0 0 -3 1.75"/>
+    </filter>
+    <rect width="3840" height="600" filter="url(#f)" opacity=".7"/>
+  </svg>
+  <div class="lamp"></div>
+  <div class="edge-shadow"></div>
+  <div class="lip"></div>
+  <div class="dogs"><i></i><i></i><i></i><i></i></div>
+  <div class="lockup">
+    <img src="../benchtop-mark.svg" alt="">
+    <h1>Benchtop</h1>
+  </div>
+  <div class="mark"><span id="name"></span></div>
+<script>
+  // Burn the user's name into the bench. Long names shrink to stay inside the part of the
+  // picture a phone shows.
+  var el = document.getElementById('name'), size = 46;
+  el.textContent = (new URLSearchParams(location.search).get('name') || '').toUpperCase();
+  document.fonts.ready.then(function () {
+    while (el.offsetWidth > 860 && size > 20) el.parentNode.style.fontSize = (--size) + 'px';
+  });
+</script>
+</body></html>

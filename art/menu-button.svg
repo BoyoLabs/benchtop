@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 20 66 45">
+<!-- Benchtop, by Boyo Labs. Benchtop License: see LICENSE.md. -->
+<!-- The menu button. Put it inline in the page, so the badge can follow the button colour.
+     .mb is the round badge (currentColor): give it a 3 px stroke in the taskbar colour, which
+     cuts it out of the bench. .ml is its three lines: stroke them in the taskbar colour too. -->
+<path d="M14 22h36l8 14H6z" fill="#dba36a"/>
+<path d="M18 25.5h24M12 31h38" stroke="#c48d55" stroke-width="1.2" stroke-linecap="round"/>
+<g fill="#5a3a1c"><rect x="15" y="31.5" width="3" height="2.5" rx=".5"/><rect x="25" y="31.5" width="3" height="2.5" rx=".5"/><rect x="35" y="31.5" width="3" height="2.5" rx=".5"/><rect x="45" y="31.5" width="3" height="2.5" rx=".5"/></g>
+<rect x="6" y="36" width="52" height="7" rx="1" fill="#b77a3f"/>
+<path d="M11 39.5h18M35 39.5h18" stroke="#8f5a2b" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="10" y="43" width="5" height="12" rx="1" fill="#8f5a2b"/><rect x="39" y="43" width="5" height="12" rx="1" fill="#8f5a2b"/>
+<circle class="mb" cx="56" cy="51" r="13" fill="currentColor"/>
+<path class="ml" d="M50 45.500h12M50 51h12M50 56.500h12" stroke-width="3" stroke-linecap="round"/>
+</svg>
