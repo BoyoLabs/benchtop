@@ -33,6 +33,8 @@ to any of these.
 
 ### 2. Each chapter's own Proof
 
+- [ ] The example was looked at before building started, and `BENCHTOP.md` says how. The finished build has been
+  compared with it, or with its screenshots, side by side on both screen sizes.
 - [ ] 01 Principles
 - [ ] 02 How it's put together
 - [ ] 03 Security

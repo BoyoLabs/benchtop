@@ -194,13 +194,30 @@ differently, tell the user.
 | `docs/15-gotchas.md` | Problems already solved once |
 | `docs/16-checklist.md` | What to check before you say it's finished |
 
-## Look at the example
+## Look at the example first
 
-Open https://demo.boyolabstech.com/benchtop if you can run a web page. Look at it on a
-wide screen and on a phone-sized one, and take screenshots to compare your work with as
-you go. If you can't run it, read https://demo.boyolabstech.com/benchtop/about.html, which describes
-every screen in words, and look at the screenshots in `art/reference/`. Read
-`docs/04-look.md` either way.
+**This is a required step. Look at the example before you write a plan or any code,** even if
+you've already read every document. The documents give you exact numbers, but only the example
+shows how it feels when the pieces are together.
+
+Use the first of these that you can do:
+
+1. **Open it in a browser you control:** https://demo.boyolabstech.com/benchtop. Look at it at
+   1440 x 900 and at 393 x 851. The password is on the lock screen. Open the drawer, two or three
+   apps, the console, Settings and the bell, and move a window. Keep screenshots to compare
+   your work with as you go.
+2. **If you have no browser,** or the page won't load, look at every screenshot in `art/reference/`.
+   Then, if you're online, read https://demo.boyolabstech.com/benchtop/about.html, which describes
+   each screen in words.
+3. **If you can't see pictures either,** read that page and `docs/04-look.md`.
+
+Fetching the example's address without running its scripts doesn't count. You'd only get a few lines
+of text. If your tools could open a browser with a little setup, offer that to the user before you settle
+for 2 or 3.
+
+**Then tell the user** which way you used and what you saw, in a few sentences, and ask what they'd
+want to be different. Write the way you used in `BENCHTOP.md`. If you're carrying on a build in
+a new session and that note isn't there, do this step before you go on.
 
 **The example is the reference for style:** colours, spacing, type, icons, motion, and how
 the pieces sit together. Unless the user asked for a different look, theirs should feel
@@ -215,10 +232,11 @@ never make the user's Benchtop load anything from it.
 
 1. Read this file, `docs/00-interview.md` and `docs/01-principles.md`.
 2. Tell the user the terms and get their agreement.
-3. Look over the machine, then do the interview.
-4. Read the rest of the documents. Write a short plan in the user's terms: what
+3. **Look at the example,** as described above. Don't go past this step without it.
+4. Look over the machine, then do the interview.
+5. Read the rest of the documents. Write a short plan in the user's terms: what
    they'll get, what you'll leave out, and anything you need from them. Get a yes.
-5. Build in this order, running each part's Proof before starting the next:
+6. Build in this order, running each part's Proof before starting the next:
    1. The server, sign-in and lock, with the protections in `docs/03-security.md`.
    2. The desktop, then the phone layout, with Settings and About.
    3. The user's own services as apps.
@@ -226,8 +244,8 @@ never make the user's Benchtop load anything from it.
    5. The built-in apps and notifications.
    6. The connections they asked for.
    7. Starting at boot, updates and backups.
-6. Run `docs/16-checklist.md` from top to bottom.
-7. Write `BENCHTOP.md`, and show the user around.
+7. Run `docs/16-checklist.md` from top to bottom.
+8. Finish `BENCHTOP.md`, and show the user around.
 
 It's a big build and may take several sessions. Keep `BENCHTOP.md` current as you
 go, so a new session can carry on from it. After each stage the user should have
@@ -236,6 +254,7 @@ something that works.
 **`BENCHTOP.md`** goes in the build's top folder and records:
 
 - the version this build came from, and the user's own name for it if they have one;
+- how you looked at the example before building: in a browser, from the screenshots, or in words;
 - the answers from the interview, without passwords, keys or other secrets;
 - what's built, what's left, and what was left out on purpose;
 - every change from these documents, and why;

@@ -12,7 +12,8 @@ this as the same product.
 It's calm, because it sits behind real work all day. The surfaces are dark and plain. The
 warmth comes from the wood and from one accent colour, used sparingly.
 
-**The example at https://demo.boyolabstech.com/benchtop is the reference for style.** This
+**The example at https://demo.boyolabstech.com/benchtop is the reference for style.** Looking at it
+before you build is required, and `PROMPT.md` says how. This
 chapter has the exact values. The artwork is in `art/`.
 
 Screenshots of the example are in `art/reference/`: `desktop`, `drawer`, `console`, `settings`,
