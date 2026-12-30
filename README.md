@@ -68,6 +68,7 @@ Some parts were changed to suit other people's machines, and nobody has yet buil
 to finish. These are new ground:
 
 - the new phone layout on anything but one Android phone, where it has had a few days of use;
+- the notice about a new release, which has been tested but hasn't met a real new release yet;
 - iPhones, and Safari on anything;
 - machines that don't run Linux;
 - home-only use and private networks (the original has a public address with `https`);
@@ -88,6 +89,7 @@ The documents say so again where it matters, and tell your agent to test those p
 | [`LICENSE.md`](LICENSE.md) | The terms |
 
 Benchtop changes often at Boyo Labs. This repository gets a snapshot now and then, so version numbers here skip.
+Your own Benchtop can tell you when there's a new one, and hands the update to your agent when you say so.
 
 ## License
 
@@ -101,4 +103,4 @@ Free to use, change and share, under the [Benchtop License](LICENSE.md):
 This is a source-available license, not an OSI-approved open source one, because it doesn't allow selling. The
 Barlow font has its own license, in [`art/fonts/OFL.txt`](art/fonts/OFL.txt).
 
-*Benchtop 1.23 Ash, by Boyo Labs. More at [boyolabstech.com](https://www.boyolabstech.com).*
+*Benchtop 1.24 Ash, by Boyo Labs. More at [boyolabstech.com](https://www.boyolabstech.com).*

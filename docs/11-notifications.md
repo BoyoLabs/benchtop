@@ -1,6 +1,6 @@
 # 11. Notifications
 
-*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.24 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -145,6 +145,9 @@ restart posts nothing.
   (principle 3).
 - **The other style,** in Settings: a line in the app drawer, a dot on the menu button, and "Updated" on the
   taskbar, with nothing in the bell.
+- **"Available" isn't "out".** A newer release on GitHub is a different thing: it isn't on this machine yet, so its
+  notification has **Update** and never Reload (`docs/13-connections.md`). Mark it, so that the page can tell them apart. It
+  stays in the bell with either style.
 - If the update was cleared from the bell and this page is still old, show the drawer's line anyway. A page
   shouldn't be out of date with no sign of it.
 

@@ -1,6 +1,6 @@
 # 00. The interview
 
-*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.24 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -48,6 +48,7 @@ AI tool or local model is already there. Only look. Change nothing yet.
 | Any that must never appear in it, or need extra care? | Some things shouldn't be one click away | None |
 | Which calendar: Benchtop's own, or the online one they already use? | Benchtop's own is complete, stays on this machine and needs no account. An online one also shows on their phone and can be shared, but needs setting up | Benchtop's own |
 | Which of these: weather, news, alerts by email, a real browser running on the server? | All optional. Some need an account, and `docs/13-connections.md` says what each one takes | Weather and news only |
+| Should it tell them when there's a new release of Benchtop? | Once a day it asks GitHub, and nothing else is sent. It never installs anything by itself (`docs/13-connections.md`) | Yes |
 | Should it be able to restart their services? | It needs carefully limited permission | View only |
 
 **4. The AI console**

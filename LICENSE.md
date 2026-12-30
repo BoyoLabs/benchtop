@@ -27,7 +27,7 @@ This must be easy to find in the software itself, on its About page or the
 nearest thing to one, and in the README or main document of anything you share.
 For example:
 
-> Benchtop 1.23 Ash, by Boyo Labs
+> Benchtop 1.24 Ash, by Boyo Labs
 
 You may add a name of your own beside it.
 
@@ -36,7 +36,7 @@ You may add a name of your own beside it.
 If you share a changed version, it must also say that it's a fork, and of what.
 For example:
 
-> Miller's Workshop, a fork of Benchtop 1.23 Ash by Boyo Labs
+> Miller's Workshop, a fork of Benchtop 1.24 Ash by Boyo Labs
 
 Don't suggest that Boyo Labs made or approved your changes.
 

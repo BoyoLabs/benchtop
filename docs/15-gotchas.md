@@ -1,6 +1,6 @@
 # 15. Problems already solved once
 
-*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.24 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -115,6 +115,8 @@ the whole story.
 | The calendar disconnects every week | A Google app that's still in testing | Put it in production, or use a robot account (13) |
 | An all-day event lasts a day too long | The end date is the day after | Take one off (13) |
 | A moved meeting is suddenly an hour long | Only the start was sent | Keep its length (13) |
+| 1.10 isn't seen as newer than 1.9 | They were compared as text | Compare the numbers (13) |
+| "Reload" on a notice about a release that isn't installed | Two kinds of update look the same | Mark which is which (11, 13) |
 | Old headlines come back as new | Feeds bring them back with a new date | Remember them by their words, and limit the age (11) |
 | A feed set to every hour comes every 75 minutes | The job ran a few seconds later than last time | Two minutes of slack (11) |
 

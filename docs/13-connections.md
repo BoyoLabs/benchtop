@@ -1,6 +1,6 @@
 # 13. Connections
 
-*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.24 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -22,6 +22,7 @@ reminder because something isn't connected.
 | Weather | Nothing | Hide the app |
 | News | Nothing | Hide the app |
 | Alerts by email | An email account that can send | Alerts are in the bell |
+| New releases of Benchtop | Nothing | The user looks at GitHub themselves |
 | A real browser | A machine with memory to spare, and care | Links open in a new tab |
 
 **Rules for every one:**
@@ -136,6 +137,50 @@ news sites publish feeds. Test that each one answers, is recent, and is about wh
 keyword feeds you need a source that can be searched. The original uses Google News feeds, which are for
 personal use only.
 
+### New releases of Benchtop
+
+Benchtop can tell the user when there's a new release of this prompt. Ask in the interview. Recommend yes, because most
+people never hear about it otherwise.
+
+**Once a day,** ask `https://api.github.com/repos/BoyoLabs/benchtop/releases/latest`. It needs no account and no key.
+Compare its `tag_name` with the version that this build came from, in Benchtop's own list in `release.py`
+(`docs/14-operations.md`), not with the user's own number.
+
+- **Newer:** one `update` notification, "Benchtop 1.25 is available", with "You have 1.24", the release notes, and
+  an **Update** button. One for each version, however often it's checked.
+- **The same or older:** nothing.
+- **No answer:** nothing in the bell. Being offline isn't news. Keep the last good answer, and try again in three hours.
+
+**Update asks the agent. It doesn't install anything.** There's nothing to install, since every build is different. The
+button drops the console down with a request typed in, and the user sends it (`docs/09-ai-console.md`):
+
+> Benchtop 1.25 is out at https://github.com/BoyoLabs/benchtop. This Benchtop is 1.24. Read VERSION.md there for
+> everything new since 1.24, and compare it with what I have, including my own changes. Show me a plan first, and don't
+> change anything until I say yes.
+
+**The rules that keep it safe:**
+
+- **It never starts the agent by itself,** not even as a choice in Settings. Otherwise, whatever is published there would
+  go straight to something that can change the user's machine.
+- **Only the version number goes into the request,** and only if it's plainly one: digits and one or two dots, with or
+  without a `v`. Refuse anything else. The words of the request are yours. The release notes are shown to the user, as
+  plain text, and are never given to the agent.
+- Send a plain program name and nothing about the user, their machine or their version. GitHub sees their address, as
+  any site does. Tell them that.
+- The address is fixed in the code. If the user has a fork of their own, change it there.
+
+**Details:**
+
+- Compare versions as numbers. 1.10 is newer than 1.9.
+- Keep the time of the last check on disk, so a restart doesn't ask again. GitHub allows 60 of these an hour for each
+  address.
+- Look every ten minutes whether a day has passed. A timer of 24 hours never ends on a machine that sleeps at night.
+- Only mark a version as told once the notification has been posted.
+- **In the release notes, show only what's above the first line of three dashes.** Below it is for people who are new to
+  Benchtop.
+- Take the notification away once the user has that version, or when a newer one replaces it. An Update button for
+  something old is confusing.
+
 ### Alerts outside Benchtop
 
 The point is that a security alert reaches the user even if someone else is sitting at their Benchtop
@@ -187,7 +232,7 @@ Run the first five whatever the user chose. Use test accounts and test calendars
 1. **With nothing connected,** cut off the machine's internet and use Benchtop. Everything works. Weather and
    News say that they can't reach their source, or aren't there. Nothing suggests connecting anything.
 2. **With Benchtop's own calendar,** add, change and delete events, on two devices. Restart the server. They're
-   still there. Watch the machine's traffic while you do it. Nothing goes out.
+   still there. Watch the machine's traffic while you do it, with the check for new releases off. Nothing goes out.
 3. The reminder comes ten minutes before an event in Benchtop's own calendar.
 4. Search the page, the log and the browser's stored data for every key and password. None are there.
 5. Ask the server to fetch `http://127.0.0.1`, a private address, and a feed that redirects to one. All refused.
@@ -204,3 +249,9 @@ Run the first five whatever the user chose. Use test accounts and test calendars
     refuses all three and stays up.
 12. Real browser: from inside it, try the machine's own address, the router, and each of the user's services on
     its private address. None load. Remove the fence as a test. The browser closes by itself.
+13. New releases: have a test copy claim to be 1.15.1. One notification comes, with Update and no Reload. Check again and
+    restart: still one. Then have it claim the newest version. The notification is gone, and About says it's up to date.
+14. Point that copy at a stand-in for GitHub that answers with a version of `9.9; echo hi`, a draft, a web page, 100 MB,
+    and nothing at all. No notification, nothing typed into the console, and Benchtop stays up. The notes contain
+    `<img src=x onerror=alert(1)>`. It shows as those characters.
+15. Look at what's sent: one request a day, with no cookie, key, version or name in it. Switch it off, and none.

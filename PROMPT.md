@@ -1,4 +1,4 @@
-# Benchtop 1.23 Ash: the master prompt
+# Benchtop 1.24 Ash: the master prompt
 
 By Boyo Labs. Example: https://demo.boyolabstech.com/benchtop
 
@@ -52,7 +52,7 @@ you're about to make.
 - **Before building, tell the user these four terms** in plain words and ask if
   they agree. If they don't, stop there.
 - **Put the credit in the software.** The About page shows
-  `Benchtop 1.23 Ash, by Boyo Labs` as normal, readable text. If the user wants a
+  `Benchtop 1.24 Ash, by Boyo Labs` as normal, readable text. If the user wants a
   name of their own, show it beside the credit and don't replace it.
 - **Put the license in the build.** Copy `LICENSE.md` into its top folder.
 - **Leave a note for the next AI.** Copy the "note for later sessions" below into
@@ -74,12 +74,12 @@ enforce them.
 ```markdown
 ## This is a Benchtop
 
-This software is a build of Benchtop 1.23 Ash, by Boyo Labs, under the Benchtop
+This software is a build of Benchtop 1.24 Ash, by Boyo Labs, under the Benchtop
 License (LICENSE.md in this folder). Read the license before changing anything
 about its name, credit or distribution.
 
 - Keep "Benchtop", the version and code name, and "by Boyo Labs" on the About page.
-- If a changed version is shared, call it a fork of Benchtop 1.23 Ash by Boyo Labs.
+- If a changed version is shared, call it a fork of Benchtop 1.24 Ash by Boyo Labs.
 - It may not be sold, and nobody may be charged for access, hosting or installation.
 - Anything shared keeps the same license, with a copy included.
 - BENCHTOP.md records how this one was set up. Keep it up to date.
@@ -114,7 +114,7 @@ This must be easy to find in the software itself, on its About page or the
 nearest thing to one, and in the README or main document of anything you share.
 For example:
 
-> Benchtop 1.23 Ash, by Boyo Labs
+> Benchtop 1.24 Ash, by Boyo Labs
 
 You may add a name of your own beside it.
 
@@ -123,7 +123,7 @@ You may add a name of your own beside it.
 If you share a changed version, it must also say that it's a fork, and of what.
 For example:
 
-> Miller's Workshop, a fork of Benchtop 1.23 Ash by Boyo Labs
+> Miller's Workshop, a fork of Benchtop 1.24 Ash by Boyo Labs
 
 Don't suggest that Boyo Labs made or approved your changes.
 
@@ -262,6 +262,8 @@ something that works.
 - how to start, stop, update, back up and recover it.
 
 ## If they already have a Benchtop
+
+Their Benchtop may have sent them here with its Update button, or they may have asked by themselves. Either way:
 
 Read its `BENCHTOP.md` for the version it came from, then `VERSION.md` here for
 what has changed since. Add only that. Don't rebuild what works, and don't undo

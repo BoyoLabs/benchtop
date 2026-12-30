@@ -1,6 +1,6 @@
 # 09. The AI console
 
-*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.24 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -314,6 +314,22 @@ up.
 
 A setting turns this off.
 
+### A request from Benchtop
+
+One button in Benchtop hands the console something to do: **Update**, when there's a new release
+(`docs/13-connections.md`). It drops the console down with the request typed into a new session. **It's never sent for
+the user.** They read it and press send themselves. That matters most if they've turned auto-accept on.
+
+- Benchtop sends `ask` with an id and the text. The console starts a session, types the text in, and answers `asked`.
+- **The console may not be ready.** It may not have been opened yet, or it may be at its sign-in page. So Benchtop keeps
+  the request for ten minutes and sends it again each time the console loads and says `links?`. The console takes each id
+  once.
+- With no answer after eight seconds, say so in a toast: sign in there, or reload the console. An older console page that
+  doesn't know the message needs exactly that.
+- If something is already typed in the console, keep it, and put the request under it.
+- The console takes this only from the page around it, at Benchtop's exact address, and at most 2,000 characters.
+- With a plain terminal, copy the request to the clipboard and say so. Don't type it into a shell.
+
 ### Changing Benchtop from inside Benchtop
 
 This is where most changes to Benchtop will be made, so tell the agent how. Put this in the instructions it reads
@@ -420,4 +436,6 @@ Use throwaway files and a session made for testing. These use a little of the us
     decided that it may.
 16. Ask it for a link to one of the user's services, and tap it. It opens as a window. Ctrl-click it. It opens a new tab.
 17. **On a phone, without the keyboard:** start a session, pick a model, answer a question, stop a turn, and close the tab.
-18. Look for the AI account's key or sign-in in the code, logs, saved sessions and backups. It isn't there.
+18. Press Update with the console never opened, then at its sign-in page, then with half a sentence typed in it. Each time
+    the request is there once, in a new session, and nothing has been sent. The half sentence is still there.
+19. Look for the AI account's key or sign-in in the code, logs, saved sessions and backups. It isn't there.

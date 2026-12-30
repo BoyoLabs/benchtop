@@ -1,6 +1,6 @@
 # 12. Settings
 
-*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.24 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -100,6 +100,7 @@ Disconnect.
 | Planned events | On | Ten minutes ahead |
 | Services | On | When one stops, and when it's back |
 | Benchtop updates | Bell | Bell, or the app drawer |
+| Look for new releases | As they answered in the interview | On, off. Say that it asks GitHub once a day, sends nothing about them, and never installs anything |
 | Play a sound | On | A timer rings either way |
 
 Any kind of notification the user adds gets a switch here. If they've set up somewhere outside Benchtop to send
@@ -177,11 +178,11 @@ This page is the one part of Benchtop with fixed content. The terms in `PROMPT.m
 
 1. **The credit,** at the top and always visible, beside the logo:
 
-   > Benchtop 1.23 Ash by Boyo Labs
+   > Benchtop 1.24 Ash by Boyo Labs
 
    If the user has shared their own version, or means to, it's in the form the license gives:
 
-   > Miller's Workshop, a fork of Benchtop 1.23 Ash by Boyo Labs
+   > Miller's Workshop, a fork of Benchtop 1.24 Ash by Boyo Labs
 
    Read the version from `release.py`. If the user has their own name or logo, put it beside this one. It
    doesn't replace it.
@@ -193,7 +194,10 @@ This page is the one part of Benchtop with fixed content. The terms in `PROMPT.m
 4. **This device:** browser, system, screen size and touch. Only the browser knows these.
 5. **What's new:** each version with its date and notes, the newest open. The user's own changes are listed
    separately from Benchtop's, with their own numbers (`VERSION.md`).
-6. **Build number,** small. It tells two copies of the same version apart when something seems out of date.
+6. **Newest release:** "You're up to date. The newest one on GitHub is 1.24. Checked today at 3:24 PM." Or that a
+   newer one is available, with **Update**. **Check now** asks at once, and works with the daily check off. If the
+   last check failed, say so here and nowhere else.
+7. **Build number,** small. It tells two copies of the same version apart when something seems out of date.
 
 Read all of it from the machine and keep the answer for five minutes. Nothing here is typed in by hand. Leave
 out anything the machine can't tell you, and never show serial numbers, since people post screenshots of this

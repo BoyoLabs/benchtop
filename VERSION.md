@@ -1,12 +1,12 @@
 # Version
 
-**Benchtop 1.23 Ash**, by Boyo Labs. Snapshot from December 30, 2026.
+**Benchtop 1.24 Ash**, by Boyo Labs. Snapshot from December 30, 2026.
 
-This is the second public release of the prompt. The first was 1.15.1.
+This is the third public release of the prompt.
 
 ## How the numbers work
 
-- **1.23** is the version. The first number is the major version, and the second
+- **1.24** is the version. The first number is the major version, and the second
   goes up with each round of new features. A third number, when there is one, is a
   round of fixes.
 - **Ash** is the code name. It belongs to the major version, so every 1.x is Ash.
@@ -22,14 +22,32 @@ Your Benchtop shows the version of the prompt it was built from. Your own change
 don't change that number. If you want to number your own changes, give them a
 separate number beside your own name:
 
-> Miller's Workshop 3, a fork of Benchtop 1.23 Ash by Boyo Labs
+> Miller's Workshop 3, a fork of Benchtop 1.24 Ash by Boyo Labs
 
 ## What's new
 
+If you already have a Benchtop, tell your AI agent: "Update my Benchtop from
+https://github.com/BoyoLabs/benchtop." It reads this list and adds what's new without rebuilding the rest. From 1.24 on,
+Benchtop can tell you by itself when there's something new here.
+
+### 1.24 Ash
+
+**Benchtop tells you about new releases** (`docs/13-connections.md`)
+
+- Once a day it asks GitHub for the newest release. If there's one that you don't have, the bell says so, with what's
+  new.
+- **Update** drops the AI console down with the request typed in. You read it and send it, and the agent shows you a
+  plan first. Nothing is ever installed or started by itself.
+- Settings > About says when it last looked, and has Check now. A switch under Notifications turns it off.
+- For the agent: also a new message between Benchtop and the console (`docs/08-services.md`, `docs/09-ai-console.md`),
+  two kinds of update in the bell (`docs/11-notifications.md`), and one new question for the user
+  (`docs/00-interview.md`). Ask it before you turn this on.
+
+**You need to update by hand once to get this.** Older builds have no way of knowing.
+
 ### 1.23 Ash
 
-Mostly the phone. If you already have a Benchtop, tell your AI agent: "Update my Benchtop from
-https://github.com/BoyoLabs/benchtop." It reads this list and adds what's new without rebuilding the rest.
+Mostly the phone.
 
 **The phone works like an Android phone now** (`docs/06-phone.md`, written new)
 

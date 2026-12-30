@@ -1,6 +1,6 @@
 # 02. How it's put together
 
-*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.24 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -75,6 +75,7 @@ benchtop/
     inbox.json      server notifications
     calendar.json   Benchtop's own calendar
     services.json   names and categories for the user's services
+    updates.json    the newest release on GitHub, and when it was last asked
 ```
 
 Every path can be overridden by an environment variable, so a test copy can run on
@@ -121,7 +122,7 @@ Choose your own paths. These are the jobs:
 | Files, notes, search | `docs/10-apps.md` |
 | Notifications | `docs/11-notifications.md` |
 | System readings | processor, memory, disk, temperatures, uptime, top processes |
-| Version | current version, what's new, build number |
+| Version | current version, what's new, build number; the newest release on GitHub, and a call that asks now |
 
 Answers are JSON. Errors have a short sentence the page can show as it is. Use the
 status codes consistently, because the page acts on them: **401** not signed in,
@@ -165,7 +166,7 @@ show an error page.
 
 Two different numbers:
 
-- **The version,** "Benchtop 1.23 Ash", is for people. It lives in `release.py` with
+- **The version,** "Benchtop 1.24 Ash", is for people. It lives in `release.py` with
   the code name and the what's-new list.
 - **The build number** is a hash of the page's own files. Put it on the end of every
   script, style, icon and logo address. Proxies and browsers can keep those files for

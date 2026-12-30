@@ -1,6 +1,6 @@
 # 14. Running it
 
-*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.24 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -119,7 +119,8 @@ on the same conversation.
 3. Back up. Make the changes in the order of the steps above, one feature at a time.
 4. Change the version in `release.py`, `BENCHTOP.md` and the note for AI sessions.
 
-Nothing updates by itself, and nothing checks for new versions.
+Nothing updates by itself. If the user wants it, Benchtop looks for a new release once a day and says so in the bell
+(`docs/13-connections.md`). Step 4 is what makes that notification go away, so don't skip it.
 
 ### Backups
 

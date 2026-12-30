@@ -1,6 +1,6 @@
 # 16. Before you say it's finished
 
-*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.24 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -24,11 +24,11 @@ to any of these.
 ### 1. Terms
 
 - [ ] The user has been told the terms and agreed.
-- [ ] About shows "Benchtop 1.23 Ash by Boyo Labs" without scrolling, on a computer and on a phone. A name of
+- [ ] About shows "Benchtop 1.24 Ash by Boyo Labs" without scrolling, on a computer and on a phone. A name of
   the user's own stands beside it.
 - [ ] `LICENSE.md` is in the build's folder, and About links to it.
 - [ ] The note for later AI sessions is in the file that the user's AI reads.
-- [ ] If the user plans to share it: it's called a fork of Benchtop 1.23 Ash by Boyo Labs, in the software and
+- [ ] If the user plans to share it: it's called a fork of Benchtop 1.24 Ash by Boyo Labs, in the software and
   in its README, and nobody is charged.
 
 ### 2. Each chapter's own Proof
@@ -63,6 +63,7 @@ These are worth doing twice, because features that came later can undo them.
 - [ ] Neither one runs as the administrator.
 - [ ] Search the code, page, logs, `git` history and backup for every secret. None are readable.
 - [ ] Every test account, password, file, service and permission is gone.
+- [ ] Nothing from outside can start the agent. The Update button types a request, and only the user sends it.
 - [ ] The user has set the sign-in code and the lock password themselves, and they're different.
 - [ ] The user can get into the machine without Benchtop, and has just done it.
 - [ ] You have told them in plain words what someone could do who gets past both screens.

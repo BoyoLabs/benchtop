@@ -1,6 +1,6 @@
 # 08. The user's own services
 
-*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.24 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -139,6 +139,8 @@ and the console use the same ones.
 | `{benchtop: 'visible', on: true}` | Benchtop | The page around the app |
 | `{benchtop: 'tap', x: 5, y: 310}` | Benchtop | The page around the app. The page clicks whatever is at that point |
 | `{benchtop: 'open', path: '…'}` | Benchtop | Built-in apps only |
+| `{benchtop: 'ask', id: '…', text: '…'}` | Benchtop | The console only. It types the text into a new session and **never sends it** (`docs/09-ai-console.md`) |
+| `{benchtop: 'asked', id: '…'}` | The console | The console's own frame only |
 | `{benchtop: 'lock'}`, and Settings' few actions | App | Built-in apps only |
 
 **Rules for both sides:**
