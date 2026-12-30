@@ -1,6 +1,6 @@
 # 16. Before you say it's finished
 
-*Part of Benchtop 1.15.1 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -24,11 +24,11 @@ to any of these.
 ### 1. Terms
 
 - [ ] The user has been told the terms and agreed.
-- [ ] About shows "Benchtop 1.15.1 Ash by Boyo Labs" without scrolling, on a computer and on a phone. A name of
+- [ ] About shows "Benchtop 1.23 Ash by Boyo Labs" without scrolling, on a computer and on a phone. A name of
   the user's own stands beside it.
 - [ ] `LICENSE.md` is in the build's folder, and About links to it.
 - [ ] The note for later AI sessions is in the file that the user's AI reads.
-- [ ] If the user plans to share it: it's called a fork of Benchtop 1.15.1 Ash by Boyo Labs, in the software and
+- [ ] If the user plans to share it: it's called a fork of Benchtop 1.23 Ash by Boyo Labs, in the software and
   in its README, and nobody is charged.
 
 ### 2. Each chapter's own Proof
@@ -77,7 +77,8 @@ Do this in one go, the way that the user would.
 4. Ask the console to do something small, such as adding a line to a test file, and allow it. With a terminal,
    run a command.
 5. Add something to the calendar for later today.
-6. Lock from the computer. On the phone, sign in and unlock. The same apps are there.
+6. Lock from the computer. On the phone, sign in and unlock with the password. The same apps are in recent apps.
+   Lock it, and unlock it with the code.
 7. On the phone, finish the note and use the console. Start a song or a timer.
 8. Change the accent on the phone. The computer follows once it's unlocked.
 9. Restart Benchtop. Both pages carry on.
@@ -106,7 +107,9 @@ Do this in one go, the way that the user would.
 Ask them to try these on their own devices, and wait for the answer.
 
 - [ ] Typing on the phone, with the keyboard up.
-- [ ] The back button, and turning the phone.
+- [ ] The three buttons, the phone's own back swipe, and turning the phone. Nothing leaves the browser by accident.
+- [ ] Unlocking the phone with the code, typed fast.
+- [ ] Pulling down the shade, and full screen.
 - [ ] A photo, a video and a recording on the phone.
 - [ ] Whether the sizes and the speed feel right.
 - [ ] That a security alert reaches them outside Benchtop, if that's set up.
@@ -118,7 +121,8 @@ Ask them to try these on their own devices, and wait for the answer.
   commands to start, stop, change, back up and recover. It has no secrets.
 - [ ] The user has the recovery table somewhere outside Benchtop.
 - [ ] Show them around, in about ten minutes: open and snap a window, the drawer's search, the console and how
-  to stop it, locking everywhere, the bell, Settings, the phone, and what to do when it doesn't open.
+  to stop it, locking everywhere, the bell, Settings, and what to do when it doesn't open. On the phone: the three
+  buttons, holding home, the shade, recent apps and splitting the screen.
 - [ ] Tell them how to ask for changes: open the console and say what they'd like.
 
 **Then report,** in this order: what works, what you couldn't check, what was left out, and anything that they

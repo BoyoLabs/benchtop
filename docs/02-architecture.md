@@ -1,6 +1,6 @@
 # 02. How it's put together
 
-*Part of Benchtop 1.15.1 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -67,7 +67,7 @@ benchtop/
   static/           page, styles, scripts, fonts, icons, wallpapers
   private/          never served, never backed up in the clear, owner-only
     secrets.json    session key, sign-in code hash, lock password hash
-    sessions.json   lock state of each signed-in device
+    sessions.json   lock state of each signed-in device, and whether its code may unlock it
     restart.json    the services it may restart, if any
   data/
     state.json      the desktop: see below
@@ -88,8 +88,8 @@ onto it. Browser storage is only for things that belong to one device.
 | In `state.json` | Holds | Shared? |
 |---|---|---|
 | `open` | which apps are open, in the order opened; the one used last; a change counter `rev` | Every device |
-| `layouts.desktop`, `layouts.phone` | how each window sits, the active one, the current desktop, the phone's split line, and `places`: where each app was last time, open or not | Per layout |
-| `desk` | which icons are on the desktop and where; the phone's own icon positions; wallpaper; drop-down height | Every device, except icon positions |
+| `layouts.desktop`, `layouts.phone` | how each window sits, the active one, the current desktop, the phone's split pair and the line between them, and `places`: where each app was last time, open or not | Per layout |
+| `desk` | which icons are on the desktop and where; the phone's own icon positions and its dock; wallpaper; drop-down height | Every device, except icon positions |
 | `prefs` | the user's app order, and hidden apps | Every device |
 | `settings` | only settings changed from their defaults | Every device |
 | `inbox` | the highest notification id seen, and the highest cleared | Every device |
@@ -165,7 +165,7 @@ show an error page.
 
 Two different numbers:
 
-- **The version,** "Benchtop 1.15.1 Ash", is for people. It lives in `release.py` with
+- **The version,** "Benchtop 1.23 Ash", is for people. It lives in `release.py` with
   the code name and the what's-new list.
 - **The build number** is a hash of the page's own files. Put it on the end of every
   script, style, icon and logo address. Proxies and browsers can keep those files for

@@ -1,6 +1,6 @@
 # 05. The desktop
 
-*Part of Benchtop 1.15.1 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -41,8 +41,8 @@ bring a window forward, change its stacking order. Don't move it in the page.
   and 4% from the top. Each new one steps 2.8% right and 3.5% down, and starts over after six. If
   the work area is under 900px wide, open it maximized.
 - Show the waiting ring until the page has loaded.
-- Give the frame the permissions an app has in a normal tab: clipboard, microphone, sound, full
-  screen and gamepad. The frames hold only the user's own services and the built-in apps.
+- Give the frame the permissions an app has in a normal tab: clipboard, microphone, sound, choice of
+  speakers, full screen, gamepad and `midi`, for a music keyboard. The frames hold only the user's own services and the built-in apps.
 - Once loaded, the frame's background is white. Plain text and data pages set no background of
   their own, and would be black on black.
 - Each opening adds a one-time value to the address (principle 2). It goes **before** any `#part`,
@@ -237,8 +237,8 @@ same on every device and on the lock screen.
 ### System widget
 
 In the bottom right, or the top right by choice. Machine name and system version, uptime, processor
-with temperature and a graph, memory, network up and down with graphs, free disk space, and the three
-busiest programs.
+with temperature and a graph, memory, Wi-Fi signal, network up and down with graphs, free disk space, and the
+three busiest programs.
 
 - Ask for readings every 2 seconds, and only while the widget is on screen. The graphs keep the last
   40.
@@ -246,6 +246,9 @@ busiest programs.
   nothing.
 - Divide a program's processor use by the number of cores, so that 100% means the whole machine.
 - Leave the temperature out if the machine doesn't report one. Never make one up.
+- **Wi-Fi is the machine's own signal** to its access point, in percent and dBm. Leave the row out if it's on a
+  cable. A browser is never told the signal of the device it runs on, so don't offer that one. On Linux, read
+  `/proc/net/wireless`. It costs nothing, and starting a program every 2 seconds does.
 - Clicks pass through it to the desktop.
 - Settings can hide it, or only its program list.
 

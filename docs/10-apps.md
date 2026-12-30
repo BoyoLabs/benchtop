@@ -1,6 +1,6 @@
 # 10. The built-in apps
 
-*Part of Benchtop 1.15.1 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -60,11 +60,18 @@ exact form of each message.
 | App to page | do something on this screen | From Settings, such as "tidy up icons". A short fixed list |
 | Page to app | open this | A file from search, or a service from a notification |
 | Page to app | you're shown, or hidden | `docs/05-desktop.md` |
+| Page to app, on a phone | did you have something to close? | Back was pressed. See below |
 | Everyone, on this browser | settings changed | A `BroadcastChannel`. Each page reads the settings again |
 
 **Opening an app at something.** A new window gets it in the address: `?open=notes/ideas.md`. An app that's
 already open gets a message, because reloading it could cost unsaved text. The app then does what it would do if
 the user had picked that file: the editor asks about unsaved changes first.
+
+**Back, on a phone.** It closes what's open inside the app before it leaves the app (`docs/06-phone.md`). Each
+built-in app offers one function that closes the newest such thing and answers yes, or answers no if there's
+nothing: a dialog first, then a note back to the list, a picture back to the pictures, a search back to the feeds,
+a Settings section back to the sections. The page around it calls that function directly, since it's the same site. In a tab of its own, an app
+uses the browser's history as usual.
 
 **Work is never lost by closing a window.** Closing throws the page away without asking, so an app that holds
 unsaved work keeps a draft in the browser's storage as the user types, and brings it back next time. Storage can

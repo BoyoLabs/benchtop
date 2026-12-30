@@ -1,6 +1,6 @@
 # 03. Security
 
-*Part of Benchtop 1.15.1 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -91,6 +91,8 @@ protect it.
   sets. Trust that header only because the server can't be reached any other way.
   Anyone who could reach it directly could write whatever they liked there.
 - Compare secrets in constant time. Never log what was typed.
+- **The code alone never opens a new device.** It can unlock one that has already had the password, under the
+  rules in `docs/07-lock.md`. Those rules are part of the protection, so don't leave any of them out.
 
 **The cookie:** signed, `HttpOnly`, `SameSite=Lax`, 30 days, with a name of its own,
 and `Secure` when on `https`. A `Secure` cookie isn't kept over plain `http`, which

@@ -1,6 +1,6 @@
 # 15. Problems already solved once
 
-*Part of Benchtop 1.15.1 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -67,6 +67,15 @@ the whole story.
 | The layout flips while typing | The keyboard changed the height | Never decide by height (06) |
 | Everything reloads after one swipe down | Pull-to-refresh | `overscroll-behavior: none` (06) |
 | Back moves an app that isn't on screen | A history step in any frame counts | Steps of your own (06) |
+| The second Back in a row leaves Benchtop, with every app in it | Chrome skips steps that were added with no touch in between | Add them only on a touch (06) |
+| That one can't be reproduced in a test | Pressing keys counts as a touch, and a browser without a window doesn't skip steps | Real touches, in a browser with a window (06) |
+| Swiping up for home leaves the browser | The edge of the glass belongs to the phone, and a page can't change that | Buttons. Nothing depends on a swipe from the edge (06) |
+| The first tap after a flick does nothing | The browser thinks that the page is still coasting, and the tap stops it | Cancel `touchmove` on surfaces that handle their own swipes (06) |
+| A tap in the list of apps sometimes does nothing | Fresh data redrew the list under the finger | Wait for the finger, and don't redraw when nothing changed (06) |
+| A button on the bar misses taps | The thumb slid a little, so there was no click | Count it if it lets go on the same button (06) |
+| Fast typing on the number pad loses digits | The second thumb landed before the first one lifted | Act when it's pressed, not on the click (07) |
+| Benchtop's bars vanish after full screen | The height changed so much that it looked like a keyboard | Measure the height again (06) |
+| Full screen turns itself off | Phones do that, and only a touch can turn it back on | Remember the choice, and use the next touch (06) |
 | A long press does nothing on an iPhone, or happens twice on Android | One sends no event, and the other does | Time it yourself (06) |
 | The next tap is ignored after a long press | A block for a click that never came | Let it run out (06) |
 | Dragging goes sideways when the phone is turned | The page was turned back, but measurements weren't | One pair of helper functions (06) |

@@ -42,18 +42,18 @@ expect several sessions, and expect it to use a good part of your AI plan's limi
 | | |
 |---|---|
 | **Desktop** | Windows that move, snap and stack, several desktops, icons, and a menu with search |
-| **Phone** | The same desktop laid out for a thumb, with two apps at once |
+| **Phone** | Works the way an Android phone does: back, home and recent apps, a shade to pull down, and two apps at once. Nothing is left out |
 | **Your services** | Found by themselves, each in a window, unchanged and still working without Benchtop |
 | **AI console** | Your own agent on your own account, with tabs. It asks before it acts. A plain terminal works too |
 | **14 built-in apps** | Files stay ordinary files: editor, notes, photos, player, recorder, paint, news, weather, calculator, clock, system monitor, settings, solitaire, minesweeper |
-| **Lock screen** | Enforced by the server. Lock one device and they all lock |
+| **Lock screen** | Enforced by the server. Lock one device and they all lock. A phone you've already used opens with a code |
 | **Calendar and notifications** | Benchtop's own calendar, with no account. An online one is a choice |
 
 <p>
 <img src="art/reference/phone-home.webp" width="24%" alt="The home screen on a phone">
-<img src="art/reference/phone-app.webp" width="24%" alt="Weather on a phone">
+<img src="art/reference/phone-recents.webp" width="24%" alt="Recent apps on a phone, as cards side by side">
+<img src="art/reference/phone-shade.webp" width="24%" alt="The shade pulled down on a phone, with switches, readings and notifications">
 <img src="art/reference/phone-console.webp" width="24%" alt="The AI console on a phone, asking for permission">
-<img src="art/reference/phone-drawer.webp" width="24%" alt="The app menu on a phone">
 </p>
 
 ## Before you start
@@ -67,6 +67,7 @@ and don't let it skip the checks.
 Some parts were changed to suit other people's machines, and nobody has yet built one from this prompt from start
 to finish. These are new ground:
 
+- the new phone layout on anything but one Android phone, where it has had a few days of use;
 - iPhones, and Safari on anything;
 - machines that don't run Linux;
 - home-only use and private networks (the original has a public address with `https`);
@@ -83,7 +84,7 @@ The documents say so again where it matters, and tell your agent to test those p
 | [`PROMPT.md`](PROMPT.md) | The master prompt. Everything starts here |
 | [`docs/`](docs/) | One chapter for each part: what it's for, how it behaves, and how to check it |
 | [`art/`](art/) | Logo, icons, font, wallpaper and screenshots |
-| [`VERSION.md`](VERSION.md) | This version, and what changed |
+| [`VERSION.md`](VERSION.md) | This version, and what changed. Start here if you already have a Benchtop |
 | [`LICENSE.md`](LICENSE.md) | The terms |
 
 Benchtop changes often at Boyo Labs. This repository gets a snapshot now and then, so version numbers here skip.
@@ -100,4 +101,4 @@ Free to use, change and share, under the [Benchtop License](LICENSE.md):
 This is a source-available license, not an OSI-approved open source one, because it doesn't allow selling. The
 Barlow font has its own license, in [`art/fonts/OFL.txt`](art/fonts/OFL.txt).
 
-*Benchtop 1.15.1 Ash, by Boyo Labs. More at [boyolabstech.com](https://www.boyolabstech.com).*
+*Benchtop 1.23 Ash, by Boyo Labs. More at [boyolabstech.com](https://www.boyolabstech.com).*

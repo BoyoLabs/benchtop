@@ -1,6 +1,6 @@
 # 08. The user's own services
 
-*Part of Benchtop 1.15.1 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -114,13 +114,14 @@ switch in Settings, under Phone, turns it off. Don't build such a page unless th
 
 ### A small helper, only when it's worth it
 
-Benchtop can't see inside a service's page. Three things need the page to cooperate:
+Benchtop can't see inside a service's page. A few things need the page to cooperate:
 
 | Feature | Without the helper |
 |---|---|
 | The idle lock knows that the user is busy in there | Benchtop may lock while they work. They can choose a longer time |
 | Links to other services open as windows | They open in a new tab |
 | The page stops heavy work while it's hidden | It carries on |
+| With the phone's Gestures choice, a tap at the very edge of the screen reaches the page | The strip for the back swipe takes it, 14px at each side |
 
 It's one script tag, added only to services that belong to the user and that they can change. **Most people need
 it on one or two at most,** and the console is the first. Never edit someone else's software for this. An update
@@ -136,6 +137,7 @@ and the console use the same ones.
 | `{benchtop: 'links', hosts: […]}` | Benchtop | The page around the app |
 | `{benchtop: 'link', url: '…'}` | App | Any window's frame, and the console. Only for an address that's on the list |
 | `{benchtop: 'visible', on: true}` | Benchtop | The page around the app |
+| `{benchtop: 'tap', x: 5, y: 310}` | Benchtop | The page around the app. The page clicks whatever is at that point |
 | `{benchtop: 'open', path: '…'}` | Benchtop | Built-in apps only |
 | `{benchtop: 'lock'}`, and Settings' few actions | App | Built-in apps only |
 

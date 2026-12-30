@@ -1,6 +1,6 @@
 # 01. The principles
 
-*Part of Benchtop 1.15.1 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -61,9 +61,11 @@ app that arrives from another device comes in minimized, and doesn't load until
 it's opened. Coming back to a device brings forward the app used last on any of
 them.
 
-### 6. The phone is a real desktop
+### 6. The phone isn't a lesser version
 
-It has the same wallpaper, icons, drawer and taskbar, arranged for a thumb.
+It works the way phones do, one app at a time, with back, home and recent apps. But
+nothing is left out or made simpler because the screen is small. It has the same apps,
+files, search and console, and it's made for someone who runs a server.
 Everything that can be done on the computer can be done on the phone, without a
 keyboard, a right click or hovering. If a feature needs a key press, it also needs
 something to tap.
@@ -132,7 +134,7 @@ Run these again after any change to the desktop, the server or the way apps open
 5. **Two screens:** open Benchtop in a wide window and in a phone-sized one, each
    with its own sign-in. Opening and closing an app in one shows up in the other,
    and the arrangement in each stays its own.
-6. **Phone only:** using touch alone, open, switch, snap, minimize and close an
+6. **Phone only:** using touch alone, open, switch, split, reload and close an
    app, find a file, change a setting, use the console and lock it.
 7. **Server decides:** while locked, call the server directly with that session's
    cookie. It refuses everything except what the lock screen needs.

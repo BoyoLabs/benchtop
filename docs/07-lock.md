@@ -1,12 +1,12 @@
 # 07. Sign-in and the lock screen
 
-*Part of Benchtop 1.15.1 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
 Benchtop locks the way a computer does. Walk away and it locks. Lock it in one place
-and it's locked everywhere. Done means someone holding a signed-in phone still can't get
-in without the password, the user can lock everything from whatever is in their hand, and
+and it's locked everywhere. Done means someone who finds a signed-in phone still can't get
+in, the user can lock everything from whatever is in their hand, and
 it looks and feels like a real operating system's lock screen.
 
 ## Shape
@@ -18,7 +18,8 @@ it looks and feels like a real operating system's lock screen.
    a public address. (The example uses 4, because it protects nothing.)
 2. **The lock:** a password, on the lock screen. It opens the desktop.
 
-They're different secrets, and the code alone never shows the desktop.
+They're different secrets, and the code alone never opens a new device. Once a phone has had the
+password, the code is enough there from then on. See "Unlocking with the code".
 
 ### The rules
 
@@ -26,12 +27,45 @@ They're different secrets, and the code alone never shows the desktop.
    locks.
 2. **Every new sign-in starts locked.** So does any session the server doesn't
    recognise. There's no setting to turn this off.
-3. **Unlocking is for one device.** Each one needs the password itself. Unlocking the
+3. **Unlocking is for one device.** Each one has to be unlocked itself. Unlocking the
    computer never opens a phone left on a table.
 4. **The idle timer is per device.** A quiet phone locks itself without locking the
    computer in use.
 5. **"Lock other devices"** locks every device but this one. It asks for the password,
    and Settings shows how many others are open right now.
+6. **A phone that has had the password once can be unlocked with the code.** Every other device
+   needs the password.
+
+### Unlocking with the code
+
+A password is a lot to type on a phone, over and over, all day. On the original, the idle lock was the most
+annoying thing about the phone until this was added.
+
+**How a device earns it:** when the password opens a device, the server notes on that session that the
+code may open it from now on, and whether it's a phone or a computer. Nothing else sets that note. The page says
+which kind it is as it sends the password. Lying about it gains nothing, since it takes the password to say it.
+
+**Which devices** is a choice in Settings: phones (default), all, or off. Phones are where typing a password
+hurts. A computer in an office is where someone may have watched the code being typed. Note the kind even when
+the setting doesn't allow it, so that changing the setting works at once.
+
+**What takes it away,** so that the password is needed again:
+
+- **Four wrong codes in a row** on that device. Keep the count on disk with the session, so a restart or
+  another network address doesn't give more tries. It's one less than the five that shut an address out, so the
+  user lands at the password box without also having to wait.
+- Signing out.
+- A new password, or one set by the recovery command.
+- "Lock other devices", for the others. It's the answer to a lost phone.
+
+An ordinary lock, from any device, doesn't take it away.
+
+**On the server:** check in this order. May this session use the code? Is the address shut out? Count the try,
+and only then compare. Wrong codes also count toward the address's total, like any wrong try. If the code isn't
+allowed, say that the device needs the password, whether the code was right or not.
+
+**Tell the user what it means:** someone who has their phone in hand and knows the code gets in. The code should
+be one that nobody would guess, and not the phone's own. If that isn't good enough for them, set it to off.
 
 ### The server enforces it
 
@@ -47,7 +81,7 @@ that reloads while locked gets a blank dark page with a 423.
 
 **Sessions.** At sign-in, each device gets a random id in its signed cookie. The lock
 state is kept on the server, under that id: locked or not, never unlocked yet, last
-activity, last seen. It can't be kept in the cookie, because an old copy of a cookie that
+activity, last seen, and whether the code may unlock it. It can't be kept in the cookie, because an old copy of a cookie that
 said "unlocked" would still be validly signed. It's saved to disk, so a restart unlocks
 nothing. If the file is missing or damaged, every session counts as locked. Forget
 sessions once they've gone unseen for longer than the cookie lasts.
@@ -80,7 +114,7 @@ Choices: never, 1, 5, 10, 15, 30 or 60 minutes. Default 15.
 
 - 8 to 200 characters, stored as described in `docs/03-security.md`.
 - Set in the terminal during setup. Changed in Settings, which asks for the current one.
-- Unlocking, changing the password and "lock other devices" share one count of wrong
+- Unlocking, by password or code, changing the password and "lock other devices" share one count of wrong
   tries, so none of them can be used to guess faster.
 - When it's time to wait, the box is disabled and counts down: "Too many tries. Try again
   in 45 s."
@@ -108,16 +142,31 @@ Two states:
   service count with a green or red dot, and the notification count. A hint at the bottom:
   "Press any key or click to unlock", or "Swipe up or tap to unlock" on a touch screen.
 - **Unlock:** the wallpaper blurs, the clock slides up, and the user's picture or the bench
-  logo appears with the password box, a show-password button and an arrow.
+  logo appears with the password box, a show-password button and an arrow. On a device where the code is
+  enough, there's a number pad instead.
+
+**The number pad:**
+
+- The server says which one to show, in the lock state. Send that while the device is unlocked too, so that it's
+  known the moment it locks and the screen never changes from one to the other in front of the user.
+- Round keys in three columns, with Clear and delete beside the 0, and dots that fill in. If the code's length is
+  known, it's sent by itself at the last digit.
+- **They're buttons, not a text box,** so the phone's keyboard stays down.
+- **Act when a key is pressed, not when it's let go.** With two thumbs, the second finger lands before the first
+  one lifts, and the phone sends no click for it.
+- A real keyboard's digits work too.
+- "Use password" switches to the box until the next lock, and "Use code" switches back.
+- When the code stops being enough, change to the password box and say why: "Too many wrong codes. Use your
+  password."
 
 Getting between them:
 
 - Any key, click, tap or swipe up goes from rest to unlock. A letter typed at rest becomes
   the first letter in the box.
-- Escape, or 30 seconds with an empty box, goes back to rest.
+- Escape, or 30 seconds with nothing typed, goes back to rest.
 - A brand-new sign-in opens straight at unlock, with "Enter your password to finish signing
   in".
-- A wrong password shakes the box, says so, and selects the text.
+- A wrong password shakes the box, says so, and selects the text. A wrong code shakes the dots and clears them.
 - "Caps Lock is on" appears under the box, but never replaces an error.
 - The right password gives a brief confirmation. Then the lock screen fades away.
 
@@ -169,3 +218,13 @@ Use two separate sign-ins, A and B, and a test password.
 14. Run each recovery command. It works without a restart.
 15. On a phone-sized touch screen: swipe up, unlock, and lock again, with no keyboard
     shortcut.
+16. On a phone, sign in for the first time and send the right code to the unlock address yourself. It's refused.
+    Unlock with the password and lock it. The number pad shows, and the code opens it.
+17. Enter three wrong codes, restart the server, and enter one more. The password box shows, with the reason. The
+    right code is refused now too. Unlock with the password, and the code works again after the next lock.
+18. Lock the phone from the computer. The code still opens it. Use "Lock other devices" from the computer, then
+    change the password. After each, the phone needs the password.
+19. Unlock the computer with the password. It still asks for the password after a lock, until the setting is "all
+    devices". Set it to off, and the phone asks for the password too.
+20. Type the code fast with two thumbs, on the real phone. No digit is missed, and the phone's keyboard never
+    comes up.

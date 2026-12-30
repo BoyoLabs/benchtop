@@ -1,6 +1,6 @@
 # 04. The look
 
-*Part of Benchtop 1.15.1 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -17,8 +17,8 @@ before you build is required, and `PROMPT.md` says how. This
 chapter has the exact values. The artwork is in `art/`.
 
 Screenshots of the example are in `art/reference/`: `desktop`, `drawer`, `console`, `settings`,
-`panels` and `lock` at 1440 x 900, and `phone-home`, `phone-app`, `phone-console` and
-`phone-drawer` at 393 x 851, saved at twice that. If you can't open those either, every screen is described in words at
+`panels` and `lock` at 1440 x 900, and `phone-home`, `phone-app`, `phone-shade`, `phone-recents`,
+`phone-split`, `phone-drawer`, `phone-console` and `phone-lock` at 393 x 851, saved at twice that. If you can't open those either, every screen is described in words at
 https://demo.boyolabstech.com/benchtop/about.html.
 
 ## Shape
@@ -88,6 +88,9 @@ small group labels in Settings and notification tags.
 - **Corners are nearly square: 4px.** 6px for cards inside apps and for dialogs, 8px for
   sign-in keys and the phone's system card. Nothing is pill-shaped except switches and the
   unread count.
+- **The phone is rounder,** because everything there is made for a finger: 14px for icon tiles, 16px for the
+  shade's buttons and for notifications, 18px for the cards in recent apps, 20px for the dock and the shade's
+  lower corners, and a round search box. Apps themselves stay square.
 - **Flat.** Edges are 1px lines. Only things that float have a shadow: windows, menus, panels
   and toasts. Use `0 2px 4px rgba(0,0,0,.3), 0 16px 40px -12px rgba(0,0,0,.65)`.
 - No gradients on controls. Gradients belong to the wallpaper and the lock screen.
@@ -97,8 +100,12 @@ small group labels in Settings and notification tags.
 
 | Part | Mouse | Touch |
 |---|---|---|
-| Taskbar height | 44px | 50px |
-| Title bar height | 34px | 42px; 40px in the phone layout |
+| Taskbar height | 44px | 50px. The phone has its own two bars instead |
+| Title bar height | 34px | 42px; none in the phone layout |
+| The phone's top bar | | 30px, plus the notch |
+| The phone's bottom bar | | 48px, plus the phone's own strip |
+| The shade's buttons | | 52px high, two in a row |
+| The phone's dock | | 70px |
 | Minimize, maximize, close | 42px wide | 46px wide |
 | Drop-down's bottom bar | 30px | 40px |
 | Desktop icon | 102 x 92px cell, 48px tile, 26px drawing | same |
@@ -178,9 +185,12 @@ Things ease out: quick to start, soft to land. One curve does nearly everything:
 | Toast | slides in from the right | 260ms |
 | Lock screen: rest to unlock | wallpaper blurs, clock rises and shrinks to 42% | 500ms |
 | Unlocking | fades, and grows by 3.5% | 380ms |
+| Phone: an app opens | fades in, grows from 86% | 280ms, 200ms to leave |
+| Phone: shade, recent apps | follow the finger, then settle | 260 to 280ms |
+| Phone: new notification | comes down 30px from the top | 260ms |
 
 - Animate only opacity and transform, except when a window glides.
-- **Dragging and resizing are never animated.** They follow the pointer exactly.
+- **Dragging, resizing and swiping are never animated.** They follow the pointer or the finger exactly.
 - A hidden window uses `visibility`, not `display`. It keeps its size that way, so a terminal
   inside it isn't squeezed to nothing and redrawn.
 - An invisible window must not catch clicks. Hide it at the end of its fade, and show it at the
@@ -211,14 +221,23 @@ are in the accent. In the others they're dim. That's the only difference between
 categories in two columns, and a bottom row with Arrange apps, Wallpaper, Settings and Lock.
 
 **System widget:** 236px wide, fixed-width 12.5px type on see-through dark. Machine name, uptime,
-processor and network with small graphs, memory and disk with thin bars, and the busiest programs.
+processor and network with small graphs, memory, Wi-Fi signal and disk with thin bars, and the busiest programs.
+
+**Phone:** the wallpaper runs behind everything. A thin bar at the top has the time, the unread count, "console"
+in the accent, and the machine's load with its dot. Three line-drawn buttons sit at the bottom. The home screen
+has four columns of icons, the system card, and a see-through dock with the bench in its middle. The shade is
+`card`: a 34px clock, two columns of `panel` buttons that turn to the accent when they're on, the app on screen
+with its buttons, the readings, and the notifications. In recent apps, live windows stand side by side at up to
+72%, with their names above and buttons below.
 
 **Sign-in:** centred on plain `bg`. The user's picture or the bench, their name, "Enter your
 code", dots that fill in as they type, and a number pad with 8px corners. "Benchtop" sits
 small at the bottom with the mark. A wrong code turns the dots red and shakes the pad.
 
 **Lock screen:** `docs/07-lock.md` describes how it behaves. The clock is Barlow 500, between 78
-and 140px depending on the screen. The user's picture is a 104px circle. The mark and "Benchtop"
+and 140px depending on the screen. The user's picture is a 104px circle, or 68px above
+the number pad. The pad's keys are round, 48 to 74px depending on the screen's height, see-through with a thin
+light edge, and turn to the accent for a moment when they're pressed. The mark and "Benchtop"
 sit small in the bottom left, or the top left on a phone.
 
 **Built-in apps:** a slim `card` toolbar on top with the content under it on `bg`. They lay

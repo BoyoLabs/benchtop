@@ -1,6 +1,6 @@
 # 11. Notifications
 
-*Part of Benchtop 1.15.1 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -26,6 +26,7 @@ They look alike, and are in one list, newest first.
 ### Toasts
 
 A new notification slides in above the taskbar on the right, with a title, one line of text and a close button.
+On a phone it comes down from the top, under the bar, and is as wide as the screen.
 
 - It stays 7 seconds. Security alerts, and a timer that's ringing, stay until they're closed.
 - Three at most. A fourth pushes out the oldest, which is still in the bell.
@@ -41,7 +42,8 @@ A new notification slides in above the taskbar on the right, with a title, one l
 ### The bell
 
 On the taskbar, with the number of unread ones, up to "9+". The number turns red when a security alert is among
-them. On a phone the bell shows only when something is unread.
+them. On a phone it's in the top bar, only when something is unread, and it opens the shade (`docs/06-phone.md`).
+The shade has the same list.
 
 Opening it shows the last 40 of each of the two kinds: the title, the time and the text. Server ones have a
 small tag, such as Security, System, News or Benchtop.
@@ -50,6 +52,7 @@ small tag, such as Security, System, News or Benchtop.
 - One with more to say, such as a list of headlines, opens in place to show it. Web addresses in it become links
   that open in a new tab.
 - **Clear all** empties the list. Server notifications are cleared on every device.
+- On a phone, swiping one sideways puts away just that one. One from the server stays on the other devices.
 - Put away any server toasts when the bell opens. They're in the list.
 - If it's empty, say what will show up there.
 - All of it goes into the page as text, never as HTML. Headlines and script output come from outside.
@@ -145,7 +148,7 @@ restart posts nothing.
 - If the update was cleared from the bell and this page is still old, show the drawer's line anyway. A page
   shouldn't be out of date with no sign of it.
 
-"Signed out" always uses the drawer and taskbar, whichever style is chosen: "Signed out. Open apps keep working,
+"Signed out" always uses the drawer and taskbar, or the phone's top bar, whichever style is chosen: "Signed out. Open apps keep working,
 but changes to the layout aren't saved", with a link that signs in in a new tab.
 
 ### News

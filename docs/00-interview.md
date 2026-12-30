@@ -1,6 +1,6 @@
 # 00. The interview
 
-*Part of Benchtop 1.15.1 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -66,6 +66,7 @@ limits. Benchtop doesn't come with an AI.
 | Ask | Why it matters | Default |
 |---|---|---|
 | Do they want a name of their own on it? | It goes beside the Benchtop credit, and on the bench in the wallpaper | None |
+| Should the phone have three buttons at the bottom, for back, home and recent apps? | That's the default, and it can't clash with the phone's own swipes. Swipes instead, or a phone that looks like the computer's desktop, are extra work (`docs/06-phone.md`) | Three buttons only |
 | Keep the workshop look, or change it? | Workshop is the default, and other colours are in Settings | Workshop |
 | Any language or framework you must use, or avoid? | They may want to maintain it themselves | Python and plain JavaScript |
 | Where should backups go? | Their notes, settings and layout live here | Ask. Don't skip this one |

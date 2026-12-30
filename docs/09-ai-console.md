@@ -1,6 +1,6 @@
 # 09. The AI console
 
-*Part of Benchtop 1.15.1 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -75,11 +75,12 @@ choose it.
 It slides down from the top edge over everything, and back up. It isn't a window or an app in the
 taskbar.
 
-- **Open it with** the pull tab, its icon on the desktop or in the drawer, or F12 or Ctrl+\`.
+- **Open it with** the pull tab, its icon on the desktop or in the drawer, or F12 or Ctrl+\`. On a phone, with its
+  name in the top bar, by holding the home button, or from the dock or the shade.
 - **The pull tab** is small and dim, in the middle of the top edge: 64 x 16px, or 76 x 20px for touch. It
-  disappears while the console is down. On a phone it hangs under the app's bar.
+  disappears while the console is down. On a phone, its name in the top bar takes the place of the tab.
 - **Close it with** the button on its bottom bar, or the same key. On a phone, tapping the dimmed part or
-  pressing back works too.
+  its name in the top bar, or pressing back or home, works too.
 - **Its bottom bar** has reload, open in new tab, a handle to drag for the height, and close.
 - Height: 55% to begin with, from 20% to 95%, remembered. Width on a computer: 76%, centred, set in
   Settings. A phone uses the full width.

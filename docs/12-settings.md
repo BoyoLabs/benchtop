@@ -1,6 +1,6 @@
 # 12. Settings
 
-*Part of Benchtop 1.15.1 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
+*Part of Benchtop 1.23 Ash, by Boyo Labs. The terms in `PROMPT.md` apply.*
 
 ## Intent
 
@@ -112,14 +112,14 @@ line, with the reason. News has its own controls, in the News app.
 |---|---|---|
 | Height | 55% | 20% to 95%. Dragging the bar changes it too |
 | Width on a computer | 76% | 40% to 100%. A phone uses the full width |
-| Pull tab | On | On, off |
+| Pull tab | On | On, off. On a phone, its name in the top bar |
 | Type straight into it | On | It gets the keyboard as it drops down. Never on a phone |
 | Open its links in Benchtop | On | Off opens a new browser tab |
 
 Show the keys here as well, with the note that they reach Benchtop only while it has the keyboard.
 
-If the pull tab is off, the console still has its icon and its place in the drawer. On a phone, those are the
-only ways in. If both are hidden, searching the drawer still finds it. Settings for the AI itself, such as its
+If the pull tab is off, the console still has its icon and its place in the drawer. On a phone, holding the home
+button works as well. If the icons are hidden, searching the drawer still finds it. Settings for the AI itself, such as its
 model, belong in the console.
 
 ### Apps
@@ -132,15 +132,24 @@ down. A hidden app stays in this list and in search.
 
 | Setting | Default | Choices |
 |---|---|---|
-| Always upright | On | Off turns with the phone |
+| Works like | Android | Android, or a small desktop |
+| Bottom bar | Buttons | Buttons, or gestures |
+| Bar height | Raised | With gestures only. Raised, low |
+| Back swipe | On | With gestures only |
+| Console in the top bar | On | The same setting as the pull tab |
+| Always upright | On | Off turns with the phone. Also in the shade |
 | Full screen can turn | Off | On lets a game or video turn when it's in full screen |
 | Card on the home screen | On | The same setting as in Widgets |
+
+The first four rows are only for a build that has those choices (`docs/06-phone.md`). When one of them changes, the
+rows that depend on it appear or go away at once.
 
 If one of the user's services has a smaller page for phones (`docs/08-services.md`), its switch goes here, and
 it's on by default.
 
-Under these, a few lines on how the phone works: tap an app in the taskbar to bring it up and again to put it
-away, the snap buttons, and long-pressing an icon. It's where people look when they're lost.
+Under these, a few lines on how the phone works, for the style that's chosen: what the three buttons do, that holding
+home drops the console down, pulling down the shade and what's in it, holding an icon, flicking a card away, and
+full screen. It's where people look when they're lost.
 
 ### System
 
@@ -154,11 +163,12 @@ aren't. The System Monitor has the rest.
 |---|---|---|
 | Lock now | | Button. Locks every device |
 | Lock after | 15 minutes | Never, 1, 5, 10, 15, 30, 60 minutes |
-| Lock other devices | | Asks for the lock password. Shows how many are open |
+| Unlock with your code | Phones | Phones, all devices, off. Say that a device needs the password once first, and again after four wrong codes |
+| Lock other devices | | Asks for the lock password. Shows how many are open. They need the password again afterwards |
 | Change password | | The current one, the new one, and the new one again |
 | Sign out | | Button. This device only |
 
-`docs/07-lock.md` has the rules. Say plainly here that the sign-in code gets as far as the lock screen and no
+`docs/07-lock.md` has the rules. Say plainly here that on a new device the sign-in code gets as far as the lock screen and no
 further, and that each service in a window keeps its own sign-in.
 
 ### About
@@ -167,11 +177,11 @@ This page is the one part of Benchtop with fixed content. The terms in `PROMPT.m
 
 1. **The credit,** at the top and always visible, beside the logo:
 
-   > Benchtop 1.15.1 Ash by Boyo Labs
+   > Benchtop 1.23 Ash by Boyo Labs
 
    If the user has shared their own version, or means to, it's in the form the license gives:
 
-   > Miller's Workshop, a fork of Benchtop 1.15.1 Ash by Boyo Labs
+   > Miller's Workshop, a fork of Benchtop 1.23 Ash by Boyo Labs
 
    Read the version from `release.py`. If the user has their own name or logo, put it beside this one. It
    doesn't replace it.
@@ -215,7 +225,7 @@ user's own services.
 7. Look in `state.json` after changing one setting. Only that one is there.
 8. Open Settings in a tab of its own. The screen buttons are greyed out and say why. Everything else works.
 9. In a narrow window and on a phone: open a section, go back with the arrow and with the phone's back button.
-   It returns to the list and doesn't leave the app.
+   It returns to the list and doesn't leave the app. On the phone, one more back goes home.
 10. Change the password with a wrong current one, with two that don't match, and with a short one. Each says
     what's wrong. Search the server's log for what was typed. It isn't there.
 11. Open About. The credit line is there without scrolling, in a wide window and on a phone. The license opens.
